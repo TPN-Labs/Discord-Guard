@@ -1437,7 +1437,7 @@ __metadata:
     npm-run-all: "npm:^4.1.5"
     prettier: "npm:^3.9.10"
     reflect-metadata: "npm:^0.2.2"
-    tldts: "npm:^7.4.19"
+    tldts: "npm:^7.6.3"
     tsc-watch: "npm:^7.2.1"
     tslib: "npm:^2"
     typescript: "npm:^5"
@@ -3856,7 +3856,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tldts@npm:^7.0.9, tldts@npm:^7.4.19":
+"tldts-core@npm:^7.6.3":
+  version: 7.6.4
+  resolution: "tldts-core@npm:7.6.4"
+  checksum: 10c0/c27dc314dfa0d47487806a96a5f17c7e31ad35536edd45c4602d36061aae1dcc96058224e9c33d6c8241135073f41405b6a16c026f98136ec48c1bbd4a538ecf
+  languageName: node
+  linkType: hard
+
+"tldts@npm:^7.0.9":
   version: 7.4.19
   resolution: "tldts@npm:7.4.19"
   dependencies:
@@ -3864,6 +3871,17 @@ __metadata:
   bin:
     tldts: bin/cli.js
   checksum: 10c0/86a35f5508cd8a1d4e6516d54f0aa375efa643efd4a5d61c84f844f26c07fdea9a29320c341398127fa0d67877697820177f5362108cbcbf6ea06c1ed0795854
+  languageName: node
+  linkType: hard
+
+"tldts@npm:^7.6.3":
+  version: 7.6.3
+  resolution: "tldts@npm:7.6.3"
+  dependencies:
+    tldts-core: "npm:^7.6.3"
+  bin:
+    tldts: bin/cli.js
+  checksum: 10c0/ee9fcfc544a342d2087b4277033a8343d583ca1bee2dfb7ca968d81b3fe5ef8cc6898ed5de8eba7f2e52b5e809dd25e21663042bec48605c89c7d59ac580dedb
   languageName: node
   linkType: hard
 
