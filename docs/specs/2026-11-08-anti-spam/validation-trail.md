@@ -68,6 +68,34 @@ PR review round, against `tests/lib/antispam/guard.test.ts` (35 tests):
 
 Not mutation-tested: `GatewayIntentBits.MessageContent` in `src/index.ts`. Its effect only exists with a live gateway; it is checked by hand at Step 5 (AC-34).
 
+## Fix: a deadline-cut timeout ends the pass (2026-12-19)
+
+Small fix (functional modification). Test spec: [`test-specs/deadline-early-timer.md`](test-specs/deadline-early-timer.md).
+Cause: `stopsCallingDiscordOnceTheEnforcementDeadlineHasPassed` failed once on CI with `Mesaje șterse: 1 din 3`.
+A timeout cut to the deadline can fire up to about 2 ms before `performance.now()` reaches the deadline, and
+`isPastDeadline()` allowed only 1 ms. A plain Node 22 loop that copies `bounded()` saw 8 such timers in 2,000, with
+up to 1.62 ms still left.
+
+| # | Unit | Test file | Red run | Reason for red | Green |
+|---|---|---|---|---|---|
+| 13 | `SpamGuard` budget expires on a deadline-cut timeout (SPEC-01) | `tests/lib/antispam/guard.test.ts` | 1 failed | `expected '… kicked; deleted 1/3.' to match /Enforced against.*deleted 0\/3/`: B's timer fired with 2 ms left, so the pass went on to channel C, the same symptom as on CI | 305 passed (suite) |
+
+Mutations, against `tests/lib/antispam/guard.test.ts` (36 tests):
+
+| # | Mutation | Result |
+|---|---|---|
+| M25 | `isPastDeadline` ignores the expired flag | **Killed** (1): `endsThePassWhenACallTimesOutAtTheDeadlineEvenIfItsTimerFiresEarly (SPEC-01)` |
+| M26 | Every timeout marks the budget expired, not only deadline-cut ones | **Killed** (3), including `treatsADeleteThatTakesTooLongAsNotDeleted (SPEC-02)` and `treatsAKickThatTakesTooLongAsFailed` |
+
+Under load (`-t` on the one test, 60 runs each, with three busy-loop processes on four cores, the fixed tree and an
+unmodified `HEAD` worktree running side by side): `stopsCallingDiscordOnceTheEnforcementDeadlineHasPassed` failed
+0 of 60 times with the fix and 1 of 60 times without it. An earlier 40-run pass over all deadline tests gave 0 and 1.
+
+The same load showed a separate, older race in `schedulesAFollowUpForMessagesPostedAfterTheDeadline`: 19 of 60
+failures with the fix, 20 of 60 without it. Its `vi.waitFor` polls every 50 ms, which is also the pass's deadline.
+So the late message can arrive after the enforcement and its follow-up are already over. This fix does not change
+that, and it is not addressed here.
+
 ## Smoke run of the built bot (`node dist/index.js`)
 
 No Discord connection: an empty `DISCORD_TOKEN` fails before any request.

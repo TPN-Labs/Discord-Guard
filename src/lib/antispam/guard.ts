@@ -65,6 +65,8 @@ type KickOutcome = KickLogInput['kick'];
 /** When a pass must be done by, on the monotonic clock (`performance.now()`), so the injectable `now` can't skew it. */
 interface Budget {
 	readonly deadline: number;
+	/** Set when a call timed out on a timeout cut to the deadline: the deadline has passed, however early its timer fired. */
+	expired: boolean;
 }
 
 interface DeleteResult {
@@ -395,21 +397,30 @@ export class SpamGuard {
 	}
 
 	private newBudget(): Budget {
-		return { deadline: performance.now() + this.enforcementDeadlineMs };
+		return { deadline: performance.now() + this.enforcementDeadlineMs, expired: false };
 	}
 
-	/** Under a millisecond left counts as passed: Node can fire a timer up to 1 ms early. */
+	/**
+	 * A call that timed out at the deadline ends the pass (see `bounded`). Otherwise, under a millisecond left counts as
+	 * passed: there is no time left for a call anyway.
+	 */
 	private isPastDeadline(budget: Budget): boolean {
-		return budget.deadline - performance.now() < 1;
+		return budget.expired || budget.deadline - performance.now() < 1;
 	}
 
 	/**
 	 * Runs one Discord call with a timeout: its own limit, cut to what is left of the pass's deadline. discord.js's 15 s
 	 * request timeout doesn't cover time waiting in its rate-limit queue; this does. A call that times out is treated as
 	 * failed; it can't be cancelled, so if it completes later the result stands and is logged at info (AC-38).
+	 *
+	 * A timeout cut to the deadline marks the budget expired when it fires. Its timer can fire a millisecond or two before
+	 * `performance.now()` reaches the deadline (the time left is rounded down, and Node's timers run on a whole-millisecond
+	 * loop clock), so the clock alone would let the pass go on to its next call.
 	 */
 	private async bounded<T>(label: string, budget: Budget, call: () => Promise<T>, limitMs = this.callTimeoutMs): Promise<T> {
-		const ms = Math.max(1, Math.min(limitMs, Math.floor(budget.deadline - performance.now())));
+		const left = Math.floor(budget.deadline - performance.now());
+		const cutToDeadline = left <= limitMs;
+		const ms = Math.max(1, Math.min(limitMs, left));
 		const pending = call();
 		let timer: NodeJS.Timeout | undefined;
 		const timeout = new Promise<never>((_, reject) => {
@@ -420,6 +431,7 @@ export class SpamGuard {
 			return await Promise.race([pending, timeout]);
 		} catch (error) {
 			if (error instanceof CallTimeoutError) {
+				if (cutToDeadline) budget.expired = true;
 				pending.then(
 					() => this.logger.info(`[AntiSpam] Late result: ${label} succeeded after timing out.`),
 					(lateError: unknown) =>
