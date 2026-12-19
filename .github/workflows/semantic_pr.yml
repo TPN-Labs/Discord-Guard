@@ -5,14 +5,20 @@ name: 'Semantic PRs'
 # Port of TPN-Labs/GitHub-Actions' reusable-semantic-pr.yml. That repo is private and a
 # public repository cannot call its reusable workflows, so the check lives here.
 #
-# `pull_request_target` runs this file from the base branch, so edits to it only take
-# effect once they reach main. It never checks out PR code, and the title is passed
+# Runs on `pull_request`, not `pull_request_target`. Since 2 December 2026 GitHub blocks
+# `pull_request_target` in public repositories unless an Actions event policy allows it,
+# and every run here ended in `startup_failure` with zero jobs, so this required check
+# stayed "Expected - Waiting for status to be reported" on every PR. The job needs no
+# token, no secrets and no checkout, so it never needed the base repository's context.
+#
+# With `pull_request` this file runs from the PR's head, so a PR that edits it validates
+# itself with its own copy: review workflow changes accordingly. The title is still passed
 # through an env var (never interpolated into the script), so a malicious title cannot
 # inject shell commands. It runs on a GitHub-hosted runner because anyone can open a
 # pull request against a public repository.
 
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - edited
