@@ -528,19 +528,30 @@ describe('SpamGuard - deadlines (AC-38)', () => {
 	});
 
 	it('schedulesAFollowUpForMessagesPostedAfterTheDeadline', async () => {
+		// The member posts again the moment the pass reaches channel A, so the message always lands while the pass runs.
+		// Posting after a vi.waitFor raced the 50 ms deadline: its 50 ms poll could let the whole pass and follow-up finish first.
+		let late: ReturnType<typeof fakeGuardMessage> | undefined;
+		let postLate = () => {};
 		const { member, post, spam, logger, textChannels, done } = setup({
 			callTimeoutMs: 30,
 			enforcementDeadlineMs: 50,
-			bulkDelete: { [CH_A]: never, [CH_B]: never }
+			bulkDelete: {
+				[CH_A]: () => {
+					postLate();
+					return never();
+				},
+				[CH_B]: never
+			}
 		});
 		const spammer = member();
+		postLate = () => {
+			late ??= post(CH_D, 5_000, { member: spammer });
+		};
 		spam(spammer, 0, 'salut tovarăși');
-		await vi.waitFor(() => expect(textChannels[CH_A].bulkDelete).toHaveBeenCalledTimes(1));
-
-		const late = post(CH_D, 5_000, { member: spammer });
 		await done();
 
-		await vi.waitFor(() => expect(textChannels[CH_D].bulkDelete).toHaveBeenCalledWith([late.id]));
+		expect(late).toBeDefined();
+		await vi.waitFor(() => expect(textChannels[CH_D].bulkDelete).toHaveBeenCalledWith([late?.id]));
 		await vi.waitFor(() => expect(logged(logger.info)).toContain('Follow-up'));
 	});
 
