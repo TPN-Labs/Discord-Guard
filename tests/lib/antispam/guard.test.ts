@@ -1,7 +1,7 @@
 import { RESTJSONErrorCodes, type APIEmbed } from 'discord.js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SpamGuard, type GuardedMessage } from '../../../src/lib/antispam/guard';
-import type { KickLogPayload } from '../../../src/lib/antispam/kick-log';
+import { SpamGuard, type GuardedMessage } from '../../../src/lib/antispam/guard.js';
+import type { KickLogPayload } from '../../../src/lib/antispam/kick-log.js';
 import {
 	discordApiError,
 	FAKE_CHANNEL_ID,
@@ -15,7 +15,7 @@ import {
 	fakeTextChannel,
 	type FakeAnnouncementsChannelOptions,
 	type FakeGuardMemberOptions
-} from '../../helpers/discord';
+} from '../../helpers/discord.js';
 
 const CH_A = '111111111111111111';
 const CH_B = '222222222222222222';
@@ -528,19 +528,30 @@ describe('SpamGuard - deadlines (AC-38)', () => {
 	});
 
 	it('schedulesAFollowUpForMessagesPostedAfterTheDeadline', async () => {
+		// The member posts again the moment the pass reaches channel A, so the message always lands while the pass runs.
+		// Posting after a vi.waitFor raced the 50 ms deadline: its 50 ms poll could let the whole pass and follow-up finish first.
+		let late: ReturnType<typeof fakeGuardMessage> | undefined;
+		let postLate = () => {};
 		const { member, post, spam, logger, textChannels, done } = setup({
 			callTimeoutMs: 30,
 			enforcementDeadlineMs: 50,
-			bulkDelete: { [CH_A]: never, [CH_B]: never }
+			bulkDelete: {
+				[CH_A]: () => {
+					postLate();
+					return never();
+				},
+				[CH_B]: never
+			}
 		});
 		const spammer = member();
+		postLate = () => {
+			late ??= post(CH_D, 5_000, { member: spammer });
+		};
 		spam(spammer, 0, 'salut tovarăși');
-		await vi.waitFor(() => expect(textChannels[CH_A].bulkDelete).toHaveBeenCalledTimes(1));
-
-		const late = post(CH_D, 5_000, { member: spammer });
 		await done();
 
-		await vi.waitFor(() => expect(textChannels[CH_D].bulkDelete).toHaveBeenCalledWith([late.id]));
+		expect(late).toBeDefined();
+		await vi.waitFor(() => expect(textChannels[CH_D].bulkDelete).toHaveBeenCalledWith([late?.id]));
 		await vi.waitFor(() => expect(logged(logger.info)).toContain('Follow-up'));
 	});
 

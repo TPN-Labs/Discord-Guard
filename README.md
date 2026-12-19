@@ -107,7 +107,7 @@ Slash commands for moderators and members. See [Commands](#commands).
 
 ## Requirements
 
--   [Node.js](https://nodejs.org) **22.12 or newer** (CI uses Node 22; the Vitest test runner needs at least 22.12)
+-   [Node.js](https://nodejs.org) **24 or newer** (CI uses Node 24; the `@sapphire/*` packages are ESM-only and require Node 24)
 -   Yarn 4, through [Corepack](https://nodejs.org/api/corepack.html) (ships with Node.js; see [Running locally](#running-locally))
 -   A Discord application with a bot user (see below)
 -   Permission to manage the target Discord server
@@ -183,7 +183,7 @@ Slash commands are registered with Discord when the bot starts. Global commands 
 
 ## Deploying with Coolify
 
-The bot deploys with Coolify's **Nixpacks** build pack. The build plan lives in `nixpacks.toml`: Node 22, Yarn 4 through Corepack, `yarn install --immutable`, `yarn build`, then `node dist/index.js`. It also installs Python, gcc and make, which `@sapphire/type` (used by `/eval`) needs to compile its native module.
+The bot deploys with Coolify's **Nixpacks** build pack. The build plan lives in `nixpacks.toml`: Node 24, Yarn 4 through Corepack, `yarn install --immutable`, `yarn build`, then `node dist/index.js`. It also installs Python, gcc and make, which `@sapphire/type` (used by `/eval`) needs to compile its native module when no prebuilt binary matches.
 
 1. In the application's **General** settings, set **Build Pack** to **Nixpacks**. Leave the install, build and start commands empty: `nixpacks.toml` sets them.
 2. In **Environment Variables**, add `DISCORD_TOKEN` and `OWNERS` (see [Configuration](#configuration)). Untick **Available at Buildtime** for both: the build does not need them, and build-time variables end up in the image. Coolify injects them into the container at runtime, so no `src/.env` file is needed.

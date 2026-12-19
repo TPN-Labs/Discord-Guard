@@ -1,5 +1,5 @@
 import { ChannelType, Collection, DiscordAPIError, PermissionsBitField, type PermissionResolvable } from 'discord.js';
-import { vi } from 'vitest';
+import { vi, type Mock } from 'vitest';
 
 /** Fake snowflakes, never real ones (CLAUDE.md, Discord safety). */
 export const FAKE_BOT_ID = '123456789012345678';
@@ -65,7 +65,7 @@ export function fakeStatusChannel({ history = [], send = async () => ({}), ...ch
 	};
 }
 
-export function fakeLogger() {
+export function fakeLogger(): { info: Mock; warn: Mock; error: Mock; fatal: Mock } {
 	return { info: vi.fn(), warn: vi.fn(), error: vi.fn(), fatal: vi.fn() };
 }
 

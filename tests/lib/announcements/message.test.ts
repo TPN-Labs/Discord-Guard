@@ -1,7 +1,7 @@
 import { Colors } from 'discord.js';
 import { describe, expect, it } from 'vitest';
-import { buildJoinAnnouncement, buildLeaveAnnouncement } from '../../../src/lib/announcements/message';
-import { FAKE_CHANNEL_ID, FAKE_MEMBER_ID } from '../../helpers/discord';
+import { buildJoinAnnouncement, buildLeaveAnnouncement } from '../../../src/lib/announcements/message.js';
+import { FAKE_CHANNEL_ID, FAKE_MEMBER_ID } from '../../helpers/discord.js';
 
 const AVATAR_URL = 'https://cdn.discordapp.com/embed/avatars/0.png';
 const NOW = new Date('2026-11-07T12:00:00.000Z');

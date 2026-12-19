@@ -1,5 +1,5 @@
 import { Colors, EmbedBuilder } from 'discord.js';
-import { STATUS_TITLES, UNPLANNED_OUTAGE_LINE, type StatusKind } from './copy';
+import { STATUS_TITLES, UNPLANNED_OUTAGE_LINE, type StatusKind } from './copy.js';
 
 export interface StatusMessageInput {
 	kind: StatusKind;

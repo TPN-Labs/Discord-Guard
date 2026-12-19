@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shouldAnnounce } from '../../../src/lib/announcements/should-announce';
+import { shouldAnnounce } from '../../../src/lib/announcements/should-announce.js';
 
 const GUILD_ID = '456789012345678901';
 const OTHER_GUILD_ID = '567890123456789012';

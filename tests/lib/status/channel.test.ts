@@ -1,7 +1,12 @@
 import { ChannelType, PermissionsBitField, type Channel } from 'discord.js';
 import { describe, expect, it, vi } from 'vitest';
-import { checkStatusChannelPermissions, describeDiscordError, resolveStatusChannel, type StatusChannelClient } from '../../../src/lib/status/channel';
-import { discordApiError, FAKE_BOT_ID, FAKE_CHANNEL_ID, fakeChannel, STATUS_CHANNEL_PERMISSIONS } from '../../helpers/discord';
+import {
+	checkStatusChannelPermissions,
+	describeDiscordError,
+	resolveStatusChannel,
+	type StatusChannelClient
+} from '../../../src/lib/status/channel.js';
+import { discordApiError, FAKE_BOT_ID, FAKE_CHANNEL_ID, fakeChannel, STATUS_CHANNEL_PERMISSIONS } from '../../helpers/discord.js';
 
 const { ViewChannel, SendMessages, EmbedLinks, ReadMessageHistory } = PermissionsBitField.Flags;
 

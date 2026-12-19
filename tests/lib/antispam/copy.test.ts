@@ -11,8 +11,8 @@ import {
 	NO_TEXT,
 	RULE_NAMES,
 	violatedRulesLine
-} from '../../../src/lib/antispam/copy';
-import { RULE_IDS } from '../../../src/lib/antispam/rules';
+} from '../../../src/lib/antispam/copy.js';
+import { RULE_IDS } from '../../../src/lib/antispam/rules.js';
 
 // Approved copy: docs/specs/2026-11-08-anti-spam/requirements.md §6.
 describe('anti-spam copy', () => {

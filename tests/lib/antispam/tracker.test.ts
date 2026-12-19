@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { TrackedMessage } from '../../../src/lib/antispam/message-facts';
-import { MAX_MESSAGES_PER_MEMBER, MAX_TRACKED_MEMBERS, MessageTracker } from '../../../src/lib/antispam/tracker';
+import type { TrackedMessage } from '../../../src/lib/antispam/message-facts.js';
+import { MAX_MESSAGES_PER_MEMBER, MAX_TRACKED_MEMBERS, MessageTracker } from '../../../src/lib/antispam/tracker.js';
 
 const START = 1_800_000_000_000;
 const TEN_MINUTES = 600_000;

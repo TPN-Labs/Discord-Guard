@@ -1,6 +1,6 @@
 import { EventEmitter } from 'node:events';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { registerShutdownHooks, SHUTDOWN_DEADLINE_MS, withDeadline } from '../../../src/lib/status/shutdown';
+import { registerShutdownHooks, SHUTDOWN_DEADLINE_MS, withDeadline } from '../../../src/lib/status/shutdown.js';
 
 describe('withDeadline', () => {
 	beforeEach(() => {

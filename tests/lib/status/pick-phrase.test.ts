@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { OFFLINE_PHRASES, ONLINE_PHRASES } from '../../../src/lib/status/copy';
-import { pickPhrase } from '../../../src/lib/status/pick-phrase';
+import { OFFLINE_PHRASES, ONLINE_PHRASES } from '../../../src/lib/status/copy.js';
+import { pickPhrase } from '../../../src/lib/status/pick-phrase.js';
 
 const phrases = ['first', 'second', 'third'] as const;
 

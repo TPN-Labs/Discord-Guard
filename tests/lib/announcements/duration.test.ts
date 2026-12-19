@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDuration, romanianCount, type DurationUnit } from '../../../src/lib/announcements/duration';
+import { formatDuration, romanianCount, type DurationUnit } from '../../../src/lib/announcements/duration.js';
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;

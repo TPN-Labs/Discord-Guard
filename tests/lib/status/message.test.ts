@@ -1,7 +1,7 @@
 import { Colors } from 'discord.js';
 import { describe, expect, it } from 'vitest';
-import { UNPLANNED_OUTAGE_LINE } from '../../../src/lib/status/copy';
-import { buildStatusMessage } from '../../../src/lib/status/message';
+import { UNPLANNED_OUTAGE_LINE } from '../../../src/lib/status/copy.js';
+import { buildStatusMessage } from '../../../src/lib/status/message.js';
 
 const timestamp = new Date('2026-11-07T12:00:00.000Z');
 

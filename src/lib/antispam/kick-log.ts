@@ -1,5 +1,5 @@
 import { channelMention, Colors, EmbedBuilder, escapeMarkdown } from 'discord.js';
-import { formatMemberName } from '../announcements/member-name';
+import { formatMemberName } from '../announcements/member-name.js';
 import {
 	channelsLine,
 	deletedLine,
@@ -10,8 +10,8 @@ import {
 	NO_TEXT,
 	RULE_NAMES,
 	violatedRulesLine
-} from './copy';
-import type { RuleId } from './rules';
+} from './copy.js';
+import type { RuleId } from './rules.js';
 
 /** Everything a kick log shows (docs/specs/2026-11-08-anti-spam/requirements.md AC-18 to AC-22). */
 export interface KickLogInput {

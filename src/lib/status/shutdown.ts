@@ -1,4 +1,4 @@
-import type { ShutdownTrigger } from './lifecycle';
+import type { ShutdownTrigger } from './lifecycle.js';
 
 /** Longest the status feature may hold up a shutdown: the offline message and the gateway close share it. */
 export const SHUTDOWN_DEADLINE_MS = 5_000;

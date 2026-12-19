@@ -1,12 +1,12 @@
 import type { ILogger } from '@sapphire/framework';
 import type { Client } from 'discord.js';
-import { describeDiscordError, resolveStatusChannel, type StatusChannel, type StatusChannelClient } from './channel';
-import { OFFLINE_PHRASES, ONLINE_PHRASES } from './copy';
-import type { ShutdownTrigger, StatusLifecycle } from './lifecycle';
-import { buildStatusMessage } from './message';
-import { pickPhrase } from './pick-phrase';
-import { classifyPreviousRun, STATUS_HISTORY_LIMIT, type PreviousRun } from './previous-run';
-import { SHUTDOWN_DEADLINE_MS, withDeadline } from './shutdown';
+import { describeDiscordError, resolveStatusChannel, type StatusChannel, type StatusChannelClient } from './channel.js';
+import { OFFLINE_PHRASES, ONLINE_PHRASES } from './copy.js';
+import type { ShutdownTrigger, StatusLifecycle } from './lifecycle.js';
+import { buildStatusMessage } from './message.js';
+import { pickPhrase } from './pick-phrase.js';
+import { classifyPreviousRun, STATUS_HISTORY_LIMIT, type PreviousRun } from './previous-run.js';
+import { SHUTDOWN_DEADLINE_MS, withDeadline } from './shutdown.js';
 
 export type StatusLogger = Pick<ILogger, 'info' | 'warn' | 'error' | 'fatal'>;
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { STATUS_TITLES } from '../../../src/lib/status/copy';
-import { classifyPreviousRun, type StatusHistoryEntry } from '../../../src/lib/status/previous-run';
+import { STATUS_TITLES } from '../../../src/lib/status/copy.js';
+import { classifyPreviousRun, type StatusHistoryEntry } from '../../../src/lib/status/previous-run.js';
 
 const BOT_ID = '123456789012345678';
 const MEMBER_ID = '234567890123456789';
