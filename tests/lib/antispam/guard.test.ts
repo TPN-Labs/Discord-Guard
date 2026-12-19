@@ -488,7 +488,7 @@ describe('SpamGuard - deadlines (AC-38)', () => {
 		expect(kickLogs(logChannel)[0].description).toContain('⚠️ Nu l-am putut da afară: timed out after 20 ms');
 	});
 
-	it('treatsADeleteThatTakesTooLongAsNotDeleted', async () => {
+	it('treatsADeleteThatTakesTooLongAsNotDeleted (SPEC-02)', async () => {
 		const { spam, logger, logChannel, done } = setup({ callTimeoutMs: 20, bulkDelete: { [CH_B]: never } });
 
 		spam();
@@ -525,6 +525,38 @@ describe('SpamGuard - deadlines (AC-38)', () => {
 		await vi.waitFor(() => expect(textChannels[CH_C].bulkDelete).toHaveBeenCalledTimes(1));
 		expect(textChannels[CH_A].bulkDelete).toHaveBeenCalledTimes(1);
 		expect(textChannels[CH_B].bulkDelete).toHaveBeenCalledTimes(1);
+	});
+
+	it('endsThePassWhenACallTimesOutAtTheDeadlineEvenIfItsTimerFiresEarly (SPEC-01)', async () => {
+		vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+		// The monotonic clock follows the fake timers, held back by `lag`: a Node timer can fire before performance.now()
+		// reaches the time it was set for (whole-millisecond loop clock, and bounded() rounds the time left down).
+		const start = Date.now();
+		let lag = 0;
+		vi.spyOn(performance, 'now').mockImplementation(() => Date.now() - start - lag);
+		const { spam, logger, logChannel, textChannels } = setup({
+			callTimeoutMs: 30,
+			enforcementDeadlineMs: 50,
+			bulkDelete: { [CH_A]: never, [CH_B]: never }
+		});
+
+		spam(undefined, 0, 'salut tovarăși');
+		// A times out on its own 30 ms limit; B's delete starts with its timeout cut to the 20 ms left of the deadline.
+		await vi.advanceTimersByTimeAsync(30);
+		expect(textChannels[CH_B].bulkDelete).toHaveBeenCalledTimes(1);
+
+		// B's timer fires while performance.now() still shows 2 ms of the deadline left.
+		lag = 2;
+		await vi.advanceTimersByTimeAsync(20);
+
+		expect(logged(logger.info)).toMatch(/Enforced against.*deleted 0\/3/);
+		expect(logChannel.send).not.toHaveBeenCalled();
+		expect(logged(logger.error)).toMatch(/deadline[\s\S]*Kick log: member/);
+		// C, never tried by the pass, is deleted by the follow-up with a fresh deadline.
+		// The follow-up is queued with setTimeout(0), which Node (and the fake timers) run after 1 ms.
+		await vi.advanceTimersByTimeAsync(1);
+		expect(logged(logger.info)).toMatch(/Follow-up for .*deleted 1\/1/);
+		expect(textChannels[CH_C].bulkDelete).toHaveBeenCalledTimes(1);
 	});
 
 	it('schedulesAFollowUpForMessagesPostedAfterTheDeadline', async () => {
