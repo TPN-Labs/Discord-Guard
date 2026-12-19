@@ -1,8 +1,8 @@
 import { Colors } from 'discord.js';
 import { describe, expect, it } from 'vitest';
-import { buildKickLog, formatKickLogText, forDisplay, type KickLogInput } from '../../../src/lib/antispam/kick-log';
-import { excerpt } from '../../../src/lib/antispam/message-facts';
-import { FAKE_MEMBER_ID } from '../../helpers/discord';
+import { buildKickLog, formatKickLogText, forDisplay, type KickLogInput } from '../../../src/lib/antispam/kick-log.js';
+import { excerpt } from '../../../src/lib/antispam/message-facts.js';
+import { FAKE_MEMBER_ID } from '../../helpers/discord.js';
 
 const CH_A = '111111111111111111';
 const CH_B = '222222222222222222';

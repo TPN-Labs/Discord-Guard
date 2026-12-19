@@ -1,13 +1,13 @@
 import type { ILogger } from '@sapphire/framework';
 import { PermissionsBitField, RESTJSONErrorCodes, DiscordAPIError } from 'discord.js';
-import { describeDiscordError, resolveStatusChannel, type StatusChannelClient } from '../status/channel';
-import { dmText, kickReason } from './copy';
-import { isChecked } from './exemption';
-import { buildKickLog, formatKickLogText, type KickLogInput } from './kick-log';
-import { toTrackedMessage, type TrackedMessage } from './message-facts';
-import { EnforcementQueue } from './queue';
-import { evaluateRules, TRACKING_WINDOW_MS, type RuleId } from './rules';
-import { MessageTracker } from './tracker';
+import { describeDiscordError, resolveStatusChannel, type StatusChannelClient } from '../status/channel.js';
+import { dmText, kickReason } from './copy.js';
+import { isChecked } from './exemption.js';
+import { buildKickLog, formatKickLogText, type KickLogInput } from './kick-log.js';
+import { toTrackedMessage, type TrackedMessage } from './message-facts.js';
+import { EnforcementQueue } from './queue.js';
+import { evaluateRules, TRACKING_WINDOW_MS, type RuleId } from './rules.js';
+import { MessageTracker } from './tracker.js';
 
 export type SpamGuardLogger = Pick<ILogger, 'debug' | 'info' | 'warn' | 'error'>;
 

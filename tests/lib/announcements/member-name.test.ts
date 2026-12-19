@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatMemberName } from '../../../src/lib/announcements/member-name';
+import { formatMemberName } from '../../../src/lib/announcements/member-name.js';
 
 // requirements.md AC-18.
 describe('formatMemberName', () => {

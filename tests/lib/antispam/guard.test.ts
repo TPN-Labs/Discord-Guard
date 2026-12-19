@@ -1,7 +1,7 @@
 import { RESTJSONErrorCodes, type APIEmbed } from 'discord.js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SpamGuard, type GuardedMessage } from '../../../src/lib/antispam/guard';
-import type { KickLogPayload } from '../../../src/lib/antispam/kick-log';
+import { SpamGuard, type GuardedMessage } from '../../../src/lib/antispam/guard.js';
+import type { KickLogPayload } from '../../../src/lib/antispam/kick-log.js';
 import {
 	discordApiError,
 	FAKE_CHANNEL_ID,
@@ -15,7 +15,7 @@ import {
 	fakeTextChannel,
 	type FakeAnnouncementsChannelOptions,
 	type FakeGuardMemberOptions
-} from '../../helpers/discord';
+} from '../../helpers/discord.js';
 
 const CH_A = '111111111111111111';
 const CH_B = '222222222222222222';

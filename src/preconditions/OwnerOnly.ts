@@ -1,5 +1,5 @@
 import { Command, Precondition } from '@sapphire/framework';
-import { envParseArray } from '../lib/env-parser';
+import { envParseArray } from '../lib/env-parser.js';
 
 const OWNERS = envParseArray('OWNERS');
 

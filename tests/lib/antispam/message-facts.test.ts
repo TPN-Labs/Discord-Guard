@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { countMentions, excerpt, normalizeForRepeat, toTrackedMessage } from '../../../src/lib/antispam/message-facts';
-import { FAKE_CHANNEL_ID } from '../../helpers/discord';
+import { countMentions, excerpt, normalizeForRepeat, toTrackedMessage } from '../../../src/lib/antispam/message-facts.js';
+import { FAKE_CHANNEL_ID } from '../../helpers/discord.js';
 
 const USER_A = '111111111111111111';
 const USER_B = '222222222222222222';

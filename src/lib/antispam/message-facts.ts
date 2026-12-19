@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { MessageMentions } from 'discord.js';
-import { censorLinks, countsForLinkSpread, findLinks } from './links';
+import { censorLinks, countsForLinkSpread, findLinks } from './links.js';
 
 /**
  * What the bot remembers about one message (docs/specs/2026-11-08-anti-spam/design.md §4, §7). The raw text is

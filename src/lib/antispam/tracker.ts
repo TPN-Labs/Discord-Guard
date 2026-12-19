@@ -1,5 +1,5 @@
-import type { TrackedMessage } from './message-facts';
-import { TRACKING_WINDOW_MS } from './rules';
+import type { TrackedMessage } from './message-facts.js';
+import { TRACKING_WINDOW_MS } from './rules.js';
 
 /** Per-member cap; the oldest message is forgotten first (docs/specs/2026-11-08-anti-spam/requirements.md AC-25). */
 export const MAX_MESSAGES_PER_MEMBER = 50;

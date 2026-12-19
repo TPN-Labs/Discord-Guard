@@ -1,4 +1,4 @@
-import { STATUS_TITLES } from './copy';
+import { STATUS_TITLES } from './copy.js';
 
 /** How many recent messages are scanned for the bot's last status message: one REST call, Discord's maximum. */
 export const STATUS_HISTORY_LIMIT = 100;

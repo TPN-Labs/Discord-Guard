@@ -11,7 +11,7 @@ import { expand } from 'dotenv-expand';
 import { existsSync } from 'fs';
 import { join } from 'path';
 import { inspect } from 'util';
-import { srcDir } from './constants';
+import { srcDir } from './constants.js';
 
 // Read env vars, Create React App style. Files are listed highest priority first:
 // dotenv keeps the first value it sees for a key and never overrides variables

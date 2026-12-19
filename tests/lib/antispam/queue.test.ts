@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { EnforcementQueue, MAX_RUNNING_ENFORCEMENTS, MAX_WAITING_ENFORCEMENTS } from '../../../src/lib/antispam/queue';
-import { fakeLogger } from '../../helpers/discord';
+import { EnforcementQueue, MAX_RUNNING_ENFORCEMENTS, MAX_WAITING_ENFORCEMENTS } from '../../../src/lib/antispam/queue.js';
+import { fakeLogger } from '../../helpers/discord.js';
 
 /** A task that stays running until release() is called. */
 function gate() {

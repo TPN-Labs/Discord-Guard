@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { censorDomain, censorLinks, countsForLinkSpread, findLinks } from '../../../src/lib/antispam/links';
+import { censorDomain, censorLinks, countsForLinkSpread, findLinks } from '../../../src/lib/antispam/links.js';
 
 function urls(text: string): string[] {
 	return findLinks(text).map((link) => link.url);

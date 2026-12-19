@@ -1,10 +1,10 @@
 import { PermissionsBitField, type APIEmbed } from 'discord.js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { StatusAnnouncer } from '../../../src/lib/status/announcer';
-import type { StatusChannelClient } from '../../../src/lib/status/channel';
-import { STATUS_TITLES, UNPLANNED_OUTAGE_LINE } from '../../../src/lib/status/copy';
-import { StatusLifecycle } from '../../../src/lib/status/lifecycle';
-import type { StatusMessagePayload } from '../../../src/lib/status/message';
+import { StatusAnnouncer } from '../../../src/lib/status/announcer.js';
+import type { StatusChannelClient } from '../../../src/lib/status/channel.js';
+import { STATUS_TITLES, UNPLANNED_OUTAGE_LINE } from '../../../src/lib/status/copy.js';
+import { StatusLifecycle } from '../../../src/lib/status/lifecycle.js';
+import type { StatusMessagePayload } from '../../../src/lib/status/message.js';
 import {
 	discordApiError,
 	FAKE_BOT_ID,
@@ -13,7 +13,7 @@ import {
 	fakeLogger,
 	fakeStatusChannel,
 	type FakeStatusChannelOptions
-} from '../../helpers/discord';
+} from '../../helpers/discord.js';
 
 const { ViewChannel, SendMessages, EmbedLinks } = PermissionsBitField.Flags;
 const NOW = new Date('2026-11-07T12:00:00.000Z');

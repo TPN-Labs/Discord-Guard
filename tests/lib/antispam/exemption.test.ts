@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { isChecked, type CheckInput } from '../../../src/lib/antispam/exemption';
-import { FAKE_BOT_ID, FAKE_MEMBER_ID } from '../../helpers/discord';
+import { isChecked, type CheckInput } from '../../../src/lib/antispam/exemption.js';
+import { FAKE_BOT_ID, FAKE_MEMBER_ID } from '../../helpers/discord.js';
 
 const OWNER_ID = '678901234567890123';
 const OTHER_BOT_ID = '789012345678901234';

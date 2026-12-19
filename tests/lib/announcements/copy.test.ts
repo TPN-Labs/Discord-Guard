@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { durationLine, JOIN_PHRASE, JOIN_TITLE, LEAVE_PHRASE, LEAVE_TITLE, rulesLine } from '../../../src/lib/announcements/copy';
-import { FAKE_CHANNEL_ID } from '../../helpers/discord';
+import { durationLine, JOIN_PHRASE, JOIN_TITLE, LEAVE_PHRASE, LEAVE_TITLE, rulesLine } from '../../../src/lib/announcements/copy.js';
+import { FAKE_CHANNEL_ID } from '../../helpers/discord.js';
 
 // Approved copy: docs/specs/2026-11-07-join-leave-announcements/requirements.md §6.
 describe('join and leave copy', () => {

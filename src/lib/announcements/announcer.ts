@@ -1,8 +1,8 @@
 import type { ILogger } from '@sapphire/framework';
-import { describeDiscordError, resolveStatusChannel, type StatusChannelClient } from '../status/channel';
-import { formatMemberName } from './member-name';
-import { buildJoinAnnouncement, buildLeaveAnnouncement, type JoinAnnouncementPayload, type LeaveAnnouncementPayload } from './message';
-import { shouldAnnounce } from './should-announce';
+import { describeDiscordError, resolveStatusChannel, type StatusChannelClient } from '../status/channel.js';
+import { formatMemberName } from './member-name.js';
+import { buildJoinAnnouncement, buildLeaveAnnouncement, type JoinAnnouncementPayload, type LeaveAnnouncementPayload } from './message.js';
+import { shouldAnnounce } from './should-announce.js';
 
 export type AnnouncementLogger = Pick<ILogger, 'info' | 'warn' | 'error'>;
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { TrackedMessage } from '../../../src/lib/antispam/message-facts';
-import { evaluateRules, RULES, TRACKING_WINDOW_MS } from '../../../src/lib/antispam/rules';
+import type { TrackedMessage } from '../../../src/lib/antispam/message-facts.js';
+import { evaluateRules, RULES, TRACKING_WINDOW_MS } from '../../../src/lib/antispam/rules.js';
 
 const NOW = 1_800_000_000_000;
 let nextId = 0;

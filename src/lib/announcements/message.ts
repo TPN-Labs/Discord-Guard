@@ -1,6 +1,6 @@
 import { Colors, EmbedBuilder, userMention } from 'discord.js';
-import { durationLine, JOIN_PHRASE, JOIN_TITLE, LEAVE_PHRASE, LEAVE_TITLE, rulesLine } from './copy';
-import { formatDuration } from './duration';
+import { durationLine, JOIN_PHRASE, JOIN_TITLE, LEAVE_PHRASE, LEAVE_TITLE, rulesLine } from './copy.js';
+import { formatDuration } from './duration.js';
 
 export interface JoinAnnouncementInput {
 	memberId: string;

@@ -1,7 +1,12 @@
 import { ChannelType, PermissionsBitField, RESTJSONErrorCodes, type APIEmbed } from 'discord.js';
 import { describe, expect, it, vi } from 'vitest';
-import { MAX_PENDING_ANNOUNCEMENTS, MemberAnnouncer, type AnnouncedMember, type AnnouncementClient } from '../../../src/lib/announcements/announcer';
-import type { JoinAnnouncementPayload } from '../../../src/lib/announcements/message';
+import {
+	MAX_PENDING_ANNOUNCEMENTS,
+	MemberAnnouncer,
+	type AnnouncedMember,
+	type AnnouncementClient
+} from '../../../src/lib/announcements/announcer.js';
+import type { JoinAnnouncementPayload } from '../../../src/lib/announcements/message.js';
 import {
 	discordApiError,
 	FAKE_CHANNEL_ID,
@@ -14,7 +19,7 @@ import {
 	fakeMember,
 	type FakeAnnouncementsChannelOptions,
 	type FakeMemberOptions
-} from '../../helpers/discord';
+} from '../../helpers/discord.js';
 
 const { ViewChannel, SendMessages } = PermissionsBitField.Flags;
 const NOW = new Date('2026-11-07T12:00:00.000Z');

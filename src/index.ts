@@ -1,12 +1,12 @@
-import './lib/setup';
+import './lib/setup.js';
 import { container, LogLevel, SapphireClient } from '@sapphire/framework';
 import { GatewayIntentBits, Partials } from 'discord.js';
-import { MemberAnnouncer } from './lib/announcements/announcer';
-import { SpamGuard } from './lib/antispam/guard';
-import { envParseArray, envParseOptionalSnowflake } from './lib/env-parser';
-import { StatusAnnouncer } from './lib/status/announcer';
-import { StatusLifecycle } from './lib/status/lifecycle';
-import { registerShutdownHooks } from './lib/status/shutdown';
+import { MemberAnnouncer } from './lib/announcements/announcer.js';
+import { SpamGuard } from './lib/antispam/guard.js';
+import { envParseArray, envParseOptionalSnowflake } from './lib/env-parser.js';
+import { StatusAnnouncer } from './lib/status/announcer.js';
+import { StatusLifecycle } from './lib/status/lifecycle.js';
+import { registerShutdownHooks } from './lib/status/shutdown.js';
 
 // Parsed before anything else so a malformed value stops start-up with an [ENV] error.
 const statusChannelId = envParseOptionalSnowflake('STATUS_CHANNEL_ID');

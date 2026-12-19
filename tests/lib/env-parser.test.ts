@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { envParseArray, envParseOptionalSnowflake } from '../../src/lib/env-parser';
+import { envParseArray, envParseOptionalSnowflake } from '../../src/lib/env-parser.js';
 
 describe('envParseArray', () => {
 	it('splitsSpaceSeparatedOwnerIdsIntoAList', () => {

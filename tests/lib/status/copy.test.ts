@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { OFFLINE_PHRASES, ONLINE_PHRASES, STATUS_TITLES, UNPLANNED_OUTAGE_LINE } from '../../../src/lib/status/copy';
+import { OFFLINE_PHRASES, ONLINE_PHRASES, STATUS_TITLES, UNPLANNED_OUTAGE_LINE } from '../../../src/lib/status/copy.js';
 
 // The approved copy from docs/specs/2026-11-07-status-messages/requirements.md §6, word for word.
 describe('status message copy', () => {

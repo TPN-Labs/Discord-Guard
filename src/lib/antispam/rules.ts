@@ -1,4 +1,4 @@
-import type { TrackedMessage } from './message-facts';
+import type { TrackedMessage } from './message-facts.js';
 
 /** The five anti-spam rules (docs/specs/2026-11-08-anti-spam/requirements.md AC-01 to AC-05), in report order. */
 export const RULE_IDS = ['crossChannel', 'flood', 'repeat', 'mentionBurst', 'linkSpread'] as const;

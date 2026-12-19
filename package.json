@@ -1,6 +1,7 @@
 {
 	"name": "discord-bot-template",
 	"version": "2.0.0",
+	"type": "module",
 	"main": "dist/index.js",
 	"author": "lorencerri",
 	"license": "MIT",

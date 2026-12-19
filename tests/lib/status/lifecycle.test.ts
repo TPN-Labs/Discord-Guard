@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { StatusLifecycle } from '../../../src/lib/status/lifecycle';
+import { StatusLifecycle } from '../../../src/lib/status/lifecycle.js';
 
 function onlineLifecycle() {
 	const lifecycle = new StatusLifecycle();

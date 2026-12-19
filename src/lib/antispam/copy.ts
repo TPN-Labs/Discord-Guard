@@ -1,7 +1,7 @@
 // Approved copy for anti-spam: docs/specs/2026-11-08-anti-spam/requirements.md §6.
 // Romanian with comma-below diacritics (ș, ț). Changing a string is a reviewed PR, not a config change.
 import { escapeMarkdown } from 'discord.js';
-import type { RuleId } from './rules';
+import type { RuleId } from './rules.js';
 
 export const RULE_NAMES: Record<RuleId, string> = {
 	crossChannel: 'mesaje în 3 canale într-un minut',
