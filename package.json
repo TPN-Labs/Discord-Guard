@@ -14,7 +14,7 @@
 	},
 	"homepage": "https://github.com/lorencerri/discord-bot-template#readme",
 	"dependencies": {
-		"@discordjs/builders": "^1.15.0",
+		"@discordjs/builders": "^1.16.0",
 		"@discordjs/collection": "^2.1.1",
 		"@sapphire/decorators": "^7.0.0",
 		"@sapphire/discord-utilities": "^5.0.0",
@@ -31,7 +31,7 @@
 		"@sapphire/utilities": "^4.0.0",
 		"colorette": "^2.0.19",
 		"discord-api-types": "^0.38.63",
-		"discord.js": "^14.28.1",
+		"discord.js": "^14.29.0",
 		"dotenv": "^18.0.10",
 		"dotenv-expand": "^1000.0.0",
 		"reflect-metadata": "^0.2.2",
